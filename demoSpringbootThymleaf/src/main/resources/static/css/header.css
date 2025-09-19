@@ -1,0 +1,54 @@
+@charset "UTF-8";
+
+.admin-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: #fff;
+	padding: 10px 20px;
+	border-bottom: 1px solid #ddd;
+	border-radius: 6px;
+}
+
+.admin-header .left {
+	font-weight: bold;
+	font-size: 18px;
+	color: #343a40;
+}
+
+.admin-header .right {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+.admin-header .icon {
+	font-size: 20px;
+	color: #495057;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.admin-header .icon:hover {
+	color: #0d6efd;
+}
+
+.admin-header .user-info {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.user-info .avatar {
+	width: 100px; /* chiều rộng của ảnh */
+	height: 100px; /* chiều cao của ảnh */
+	border-radius: 50%; /* làm tròn ảnh */
+	object-fit: cover; /* cắt ảnh vừa khung mà không méo */
+	border: 2px solid #0d6efd;
+}
+
+.admin-header .username {
+	font-weight: 500;
+	color: #212529;
+}

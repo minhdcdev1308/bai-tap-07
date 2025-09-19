@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+	<div class="admin-header" th:fragment="header">
+		<!-- Logo / Title -->
+		<div class="left">
+			<i class="fa-solid fa-crown text-primary"></i> Sneaker Admin
+		</div>
+
+		<!-- Right side -->
+		<div class="right">
+			<i class="fa-solid fa-bell icon"></i> <i
+				class="fa-solid fa-gear icon"></i>
+			<div class="user-info">
+				<img th:src="@{/images/avatar.jpg}" alt="avatar" class="avatar">
+				<span class="username"
+					th:text="${session.user != null ? session.user.name : 'Admin'}"></span>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

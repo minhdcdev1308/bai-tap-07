@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout-admin}">
+<head>
+    <title>Category Form</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="${category.isEdit} ? 'Edit category' : 'Add category'"></h2>
+
+    <form th:action="@{/admin/categories/save}" method="post" enctype="multipart/form-data">
+        <!-- hidden fields -->
+        <input type="hidden" name="isEdit" th:value="${category.isEdit}">
+        <input type="hidden" name="id" th:value="${category.id}">
+
+        <!-- Category name -->
+        <div class="mb-3">
+            <label class="form-label">Category name</label>
+            <input type="text" class="form-control" name="name" th:value="${category.name}">
+        </div>
+
+        <!-- Image -->
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input type="file" class="form-control" name="images" th:value="${category.images}">
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <input type="text" class="form-control" name="status" th:value="${category.status}">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary"
+                th:text="${category.isEdit} ? 'Update' : 'Insert'"></button>
+    </form>
+</div>
+
+<style>
+    h2 {
+        color: #dc3545;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+</style>
+</body>
+</html>

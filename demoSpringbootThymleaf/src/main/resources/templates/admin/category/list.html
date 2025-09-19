@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout-admin}">
+<head>
+    <title>Category Management - Sneaker Shop</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>🏀 Quản lý danh mục giày</h2>
+
+    <!-- Nút thêm -->
+    <a th:href="@{/admin/categories/add}" class="btn btn-sneaker mb-3">➕ Add category</a>
+
+    <!-- Hiển thông báo -->
+    <div th:if="${message}" class="alert alert-info" th:text="${message}"></div>
+
+    <!-- Form search -->
+    <form th:action="@{/admin/categories/searchpaginated}" method="get" class="d-flex mb-3">
+        <input type="text" name="name" id="name" class="form-control me-2"
+               placeholder="Nhập từ khóa để tìm..." th:value="${name}">
+        <button class="btn btn-sneaker">Search</button>
+    </form>
+
+    <!-- Bảng dữ liệu -->
+    <div th:if="${categoryPage != null and !categoryPage.hasContent()}">
+        <div class="alert alert-warning">⚠️ No Category</div>
+    </div>
+
+    <div th:if="${categoryPage.hasContent()}">
+        <table class="table table-hover table-bordered align-middle text-center">
+            <thead>
+            <tr>
+                <th>STT</th>
+                <th>Images</th>
+                <th>Category name</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="cate, stt : ${categoryPage.content}">
+                <td th:text="${stt.index + 1 + categoryPage.number * categoryPage.size}"></td>
+                <td>
+                    <img th:if="${cate.images != null}" th:src="@{/external-images/{img}(img=${cate.images})}"
+                         th:alt="${cate.name}" width="80" height="80" class="img-thumbnail">
+                </td>
+                <td th:text="${cate.name}"></td>
+                <td>
+                    <span th:classappend="${cate.status == 1} ? 'badge bg-success' : 'badge bg-secondary'"
+                          th:text="${cate.status}"></span>
+                </td>
+                <td>
+                    <a th:href="@{/admin/categories/edit/{id}(id=${cate.id})}" class="btn btn-sm btn-primary">✏️ Edit</a>
+                    <a th:href="@{/admin/categories/delete/{id}(id=${cate.id})}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Bạn có chắc muốn xóa danh mục này?')">🗑 Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Chọn page size -->
+    <form method="get" class="mb-3">
+        Page size:
+        <select name="size" id="size" onchange="this.form.submit()">
+            <option th:value="3" th:selected="${categoryPage.size == 3}">3</option>
+            <option th:value="5" th:selected="${categoryPage.size == 5}">5</option>
+            <option th:value="10" th:selected="${categoryPage.size == 10}">10</option>
+            <option th:value="15" th:selected="${categoryPage.size == 15}">15</option>
+            <option th:value="20" th:selected="${categoryPage.size == 20}">20</option>
+        </select>
+    </form>
+
+    <!-- Phân trang -->
+    <div th:if="${categoryPage.totalPages > 0}">
+        <nav>
+            <ul class="pagination justify-content-center">
+                <!-- First -->
+                <li class="page-item" th:classappend="${categoryPage.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/admin/categories/searchpaginated(name=${name}, size=${categoryPage.size}, page=1)}">
+                        First
+                    </a>
+                </li>
+
+                <!-- Prev -->
+                <li class="page-item" th:classappend="${categoryPage.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/admin/categories/searchpaginated(name=${name}, size=${categoryPage.size}, page=${categoryPage.number})}">
+                        Prev
+                    </a>
+                </li>
+
+                <!-- Numbers -->
+                <li th:each="pageNumber : ${pageNumbers}"
+                    th:classappend="${pageNumber == categoryPage.number + 1} ? 'active' : ''"
+                    class="page-item">
+                    <a class="page-link"
+                       th:href="@{/admin/categories/searchpaginated(name=${name}, size=${categoryPage.size}, page=${pageNumber})}"
+                       th:text="${pageNumber}"></a>
+                </li>
+
+                <!-- Next -->
+                <li class="page-item" th:classappend="${categoryPage.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/admin/categories/searchpaginated(name=${name}, size=${categoryPage.size}, page=${categoryPage.number + 2})}">
+                        Next
+                    </a>
+                </li>
+
+                <!-- Last -->
+                <li class="page-item" th:classappend="${categoryPage.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/admin/categories/searchpaginated(name=${name}, size=${categoryPage.size}, page=${categoryPage.totalPages})}">
+                        Last
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- Custom style -->
+<style>
+    h2 {
+        color: #dc3545;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+    .table thead {
+        background-color: #000;
+        color: #fff;
+    }
+    .btn-sneaker {
+        background-color: #dc3545;
+        color: #fff;
+    }
+    .btn-sneaker:hover {
+        background-color: #b02a37;
+        color: #fff;
+    }
+    .pagination .active .page-link {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+</style>
+</body>
+</html>
